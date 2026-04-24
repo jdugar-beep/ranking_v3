@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Roshni Ranks</title>
+  <style>
+    * { box-sizing: border-box; }
+    :root {
+      --bg: #0f0d13;
+      --card: rgba(255,255,255,.075);
+      --solid-card: #1b1622;
+      --card-border: rgba(255,255,255,.12);
+      --text: #ffffff;
+      --muted: #c9bdcf;
+      --accent: #f5d7ff;
+      --accent-2: #ff9ab7;
+      --gold: #ffe293;
+      --danger: #ffb4b4;
+      --input-bg: rgba(255,255,255,.07);
+      --input-border: rgba(255,255,255,.13);
+      --soft-panel: rgba(255,255,255,.06);
+    }
+
+    body.light {
+      --bg: #fbf7fc;
+      --card: rgba(255,255,255,.82);
+      --solid-card: #ffffff;
+      --card-border: rgba(66,35,72,.12);
+      --text: #211327;
+      --muted: #77647d;
+      --accent: #6d2f7d;
+      --accent-2: #e85b89;
+      --gold: #9a6a00;
+      --danger: #ffd7d7;
+      --input-bg: rgba(255,255,255,.95);
+      --input-border: rgba(66,35,72,.16);
+      --soft-panel: rgba(109,47,125,.07);
+    }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(216, 118, 255, .24), transparent 34%),
+        radial-gradient(circle at bottom right, rgba(255, 154, 183, .18), transparent 30%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    button, input, select, textarea { font: inherit; }
+    button {
+      border: 0;
+      border-radius: 999px;
+      padding: 11px 16px;
+      background: var(--accent);
+      color: #241128;
+      font-weight: 850;
+      cursor: pointer;
+      display: inline-flex;
+      gap: 7px;
+      align-items: center;
+      justify-content: center;
+      transition: transform .15s ease, opacity .15s ease;
+    }
+    button:hover { transform: translateY(-1px); }
+    button.secondary {
+      background: rgba(255,255,255,.08);
+      color: var(--accent);
+      border: 1px solid rgba(245,215,255,.22);
+    }
+    button.danger {
+      background: var(--danger);
+      color: #3a0505;
+    }
+    input, select, textarea {
+      width: 100%;
+      border: 1px solid var(--input-border);
+      background: var(--input-bg);
+      color: var(--text);
+      border-radius: 16px;
+      padding: 13px 14px;
+      outline: none;
+    }
+    select option { color: #111; }
+    textarea { min-height: 105px; resize: vertical; }
+    label {
+      display: block;
+      color: #cabfd1;
+      margin: 16px 0 8px;
+      font-weight: 800;
+      font-size: 14px;
+    }
+    .app {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 26px 22px 50px;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: center;
+      padding: 12px 0 28px;
+    }
+    .brand {
+      display: flex;
+      gap: 13px;
+      align-items: center;
+    }
+    .logo {
+      width: 52px;
+      height: 52px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #231020;
+      display: grid;
+      place-items: center;
+      font-weight: 950;
+      box-shadow: 0 16px 40px rgba(255,154,183,.18);
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 30px;
+      letter-spacing: -1.2px;
+    }
+    .brand p {
+      margin: 3px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 20px;
+      align-items: stretch;
+      margin-bottom: 22px;
+    }
+    .heroCard, .panel, .rankCard, .modalBox {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 30px;
+      box-shadow: 0 24px 80px rgba(0,0,0,.28);
+    }
+
+    .modalBox {
+      background: var(--solid-card);
+    }
+    .heroCard {
+      padding: 32px;
+      min-height: 210px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .heroCard h2 {
+      margin: 0;
+      font-size: clamp(34px, 5vw, 60px);
+      line-height: .94;
+      letter-spacing: -2.6px;
+    }
+    .heroCard p {
+      color: var(--muted);
+      max-width: 630px;
+      font-size: 16px;
+      line-height: 1.55;
+    }
+    .statGrid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .stat {
+      padding: 22px;
+      border-radius: 26px;
+      background: var(--soft-panel);
+      border: 1px solid rgba(255,255,255,.1);
+    }
+    .stat strong {
+      display: block;
+      font-size: 34px;
+      letter-spacing: -1.4px;
+    }
+    .stat span {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 750;
+    }
+    .controls {
+      display: grid;
+      grid-template-columns: 1fr 170px 160px;
+      gap: 12px;
+      margin: 22px 0;
+    }
+    .content {
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 20px;
+      align-items: start;
+    }
+    .panel {
+      padding: 22px;
+    }
+    .panel h3 {
+      margin: 0 0 12px;
+      font-size: 20px;
+      letter-spacing: -.3px;
+    }
+    .feedHeader {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .feedHeader h2 {
+      margin: 0;
+      font-size: 34px;
+      letter-spacing: -1.3px;
+    }
+    .muted {
+      color: var(--muted);
+    }
+    .rankGrid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .rankCard {
+      padding: 21px;
+      position: relative;
+      overflow: hidden;
+    }
+    .rankCard::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: 5px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      opacity: .85;
+    }
+    .cardTop {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 2px;
+    }
+    .pill {
+      background: var(--soft-panel);
+      color: var(--accent);
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 13px;
+      font-weight: 900;
+    }
+    .stars {
+      color: var(--gold);
+      font-weight: 950;
+    }
+    .rankCard h3 {
+      margin: 18px 0 9px;
+      font-size: 23px;
+      letter-spacing: -.5px;
+    }
+    .rankCard p {
+      color: var(--muted);
+      line-height: 1.5;
+      min-height: 44px;
+      margin: 0;
+    }
+    .cardFooter {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .miniActions {
+      display: flex;
+      gap: 8px;
+    }
+    .iconButton {
+      padding: 7px 9px;
+      font-size: 12px;
+      background: rgba(255,255,255,.08);
+      color: white;
+      border: 1px solid rgba(255,255,255,.1);
+    }
+    .empty {
+      border: 1px dashed rgba(255,255,255,.2);
+      background: rgba(255,255,255,.04);
+      border-radius: 28px;
+      padding: 38px;
+      text-align: center;
+      color: var(--muted);
+    }
+    .empty strong {
+      display: block;
+      color: white;
+      font-size: 24px;
+      margin-bottom: 8px;
+      letter-spacing: -.4px;
+    }
+    .categoryList {
+      display: grid;
+      gap: 9px;
+    }
+    .categoryRow {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 0;
+      border-top: 1px solid rgba(255,255,255,.08);
+      color: var(--text);
+    }
+    .categoryRow span:last-child {
+      color: var(--accent);
+      font-weight: 900;
+    }
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.62);
+      display: none;
+      place-items: center;
+      padding: 20px;
+      z-index: 5;
+    }
+    .modal.open { display: grid; }
+    .modalBox {
+      width: min(560px, 100%);
+      padding: 28px;
+    }
+    .modalTop {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .modalTop h2 {
+      margin: 0;
+      font-size: 30px;
+      letter-spacing: -1px;
+    }
+    .formActions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .topActions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .hidden { display: none !important; }
+    @media (max-width: 900px) {
+      .hero, .content { grid-template-columns: 1fr; }
+      .controls { grid-template-columns: 1fr; }
+      .topbar { align-items: flex-start; flex-direction: column; }
+      .topbar button { width: 100%; }
+      .topActions { width: 100%; }
+      .statGrid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 520px) {
+      .statGrid { grid-template-columns: 1fr; }
+      .heroCard h2 { font-size: 42px; }
+      .formActions { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">RR</div>
+        <div>
+          <h1>Roshni Ranks</h1>
+          <p>Your personal taste archive — local-only for now</p>
+        </div>
+      </div>
+      <div class="topActions">
+        <button id="themeToggleBtn" class="secondary" type="button">☀️ Light mode</button>
+        <button id="openModalBtn">+ Add Ranking</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="heroCard">
+        <div>
+          <h2>Rank anything you love.</h2>
+          <p>Track restaurants, movies, books, trips, shows, products, experiences, and random obsessions — all in one beautiful local dashboard.</p>
+        </div>
+        <div>
+          <button id="heroAddBtn">Start ranking</button>
+          <button id="clearBtn" class="secondary">Clear all</button>
+        </div>
+      </div>
+
+      <div class="statGrid">
+        <div class="stat">
+          <strong id="totalCount">0</strong>
+          <span>Total rankings</span>
+        </div>
+        <div class="stat">
+          <strong id="avgRating">—</strong>
+          <span>Average rating</span>
+        </div>
+        <div class="stat">
+          <strong id="topCategory">—</strong>
+          <span>Top category</span>
+        </div>
+        <div class="stat">
+          <strong id="fiveStars">0</strong>
+          <span>5-star picks</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="controls">
+      <input id="searchInput" placeholder="Search your rankings..." />
+      <select id="categoryFilter">
+        <option value="All">All categories</option>
+        <option>Food</option>
+        <option>Movie</option>
+        <option>TV Show</option>
+        <option>Book</option>
+        <option>Trip</option>
+        <option>Place</option>
+        <option>Product</option>
+        <option>Experience</option>
+        <option>Other</option>
+      </select>
+      <select id="sortSelect">
+        <option value="newest">Newest first</option>
+        <option value="highest">Highest rated</option>
+        <option value="lowest">Lowest rated</option>
+        <option value="title">A–Z</option>
+      </select>
+    </section>
+
+    <main class="content">
+      <section>
+        <div class="feedHeader">
+          <div>
+            <h2>Your Rankings</h2>
+            <p class="muted">No dummy data. Everything here is yours.</p>
+          </div>
+        </div>
+        <div id="rankGrid" class="rankGrid"></div>
+      </section>
+
+      <aside class="panel">
+        <h3>Category Breakdown</h3>
+        <p class="muted">See what you’re ranking most.</p>
+        <div id="categoryBreakdown" class="categoryList"></div>
+      </aside>
+    </main>
+  </div>
+
+  <div id="modal" class="modal">
+    <div class="modalBox">
+      <div class="modalTop">
+        <h2 id="modalTitle">Add ranking</h2>
+        <button id="closeModalBtn" class="secondary">Close</button>
+      </div>
+      <form id="rankingForm">
+        <input id="editId" type="hidden" />
+
+        <label>Category</label>
+        <select id="category">
+          <option>Food</option>
+          <option>Movie</option>
+          <option>TV Show</option>
+          <option>Book</option>
+          <option>Trip</option>
+          <option>Place</option>
+          <option>Product</option>
+          <option>Experience</option>
+          <option>Other</option>
+        </select>
+
+        <label>Title</label>
+        <input id="title" placeholder="e.g., Boka, Past Lives, Lisbon, The Goldfinch" required />
+
+        <label>Rating</label>
+        <input id="rating" type="number" min="0" max="5" step="0.1" value="5" required />
+
+        <label>Notes</label>
+        <textarea id="notes" placeholder="What made it memorable?"></textarea>
+
+        <div class="formActions">
+          <button type="submit">Save ranking</button>
+          <button type="button" id="cancelBtn" class="secondary">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const storageKey = "roshniRanksLocalOnly";
+    let rankings = JSON.parse(localStorage.getItem(storageKey) || "[]");
+
+    const $ = (id) => document.getElementById(id);
+
+    const savedTheme = localStorage.getItem("roshniRanksTheme") || "dark";
+    document.body.classList.toggle("light", savedTheme === "light");
+
+    const els = {
+      rankGrid: $("rankGrid"),
+      categoryBreakdown: $("categoryBreakdown"),
+      totalCount: $("totalCount"),
+      avgRating: $("avgRating"),
+      topCategory: $("topCategory"),
+      fiveStars: $("fiveStars"),
+      searchInput: $("searchInput"),
+      categoryFilter: $("categoryFilter"),
+      sortSelect: $("sortSelect"),
+      modal: $("modal"),
+      form: $("rankingForm"),
+      modalTitle: $("modalTitle"),
+      editId: $("editId"),
+      category: $("category"),
+      title: $("title"),
+      rating: $("rating"),
+      notes: $("notes")
+    };
+
+    function save() {
+      localStorage.setItem(storageKey, JSON.stringify(rankings));
+    }
+
+    function updateThemeButton() {
+      const isLight = document.body.classList.contains("light");
+      $("themeToggleBtn").textContent = isLight ? "🌙 Dark mode" : "☀️ Light mode";
+    }
+
+    function toggleTheme() {
+      const isLight = document.body.classList.toggle("light");
+      localStorage.setItem("roshniRanksTheme", isLight ? "light" : "dark");
+      updateThemeButton();
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function openModal(item = null) {
+      els.modal.classList.add("open");
+
+      if (item) {
+        els.modalTitle.textContent = "Edit ranking";
+        els.editId.value = item.id;
+        els.category.value = item.category;
+        els.title.value = item.title;
+        els.rating.value = item.rating;
+        els.notes.value = item.notes || "";
+      } else {
+        els.modalTitle.textContent = "Add ranking";
+        els.editId.value = "";
+        els.form.reset();
+        els.rating.value = "5";
+      }
+    }
+
+    function closeModal() {
+      els.modal.classList.remove("open");
+    }
+
+    function getFilteredRankings() {
+      const query = els.searchInput.value.trim().toLowerCase();
+      const category = els.categoryFilter.value;
+      const sort = els.sortSelect.value;
+
+      let list = rankings.filter(item => {
+        const matchesSearch =
+          item.title.toLowerCase().includes(query) ||
+          (item.notes || "").toLowerCase().includes(query) ||
+          item.category.toLowerCase().includes(query);
+
+        const matchesCategory = category === "All" || item.category === category;
+        return matchesSearch && matchesCategory;
+      });
+
+      if (sort === "newest") list.sort((a, b) => b.createdAt - a.createdAt);
+      if (sort === "highest") list.sort((a, b) => Number(b.rating) - Number(a.rating));
+      if (sort === "lowest") list.sort((a, b) => Number(a.rating) - Number(b.rating));
+      if (sort === "title") list.sort((a, b) => a.title.localeCompare(b.title));
+
+      return list;
+    }
+
+    function renderCards() {
+      const list = getFilteredRankings();
+
+      if (!list.length) {
+        els.rankGrid.innerHTML = `
+          <div class="empty" style="grid-column: 1 / -1;">
+            <strong>No rankings yet</strong>
+            Add your first restaurant, movie, book, trip, or anything else you want to remember.
+          </div>
+        `;
+        return;
+      }
+
+      els.rankGrid.innerHTML = list.map(item => `
+        <article class="rankCard">
+          <div class="cardTop">
+            <span class="pill">${escapeHtml(item.category)}</span>
+            <span class="stars">★ ${escapeHtml(item.rating)}</span>
+          </div>
+          <h3>${escapeHtml(item.title)}</h3>
+          <p>${escapeHtml(item.notes || "No notes added.")}</p>
+          <div class="cardFooter">
+            <span>${new Date(item.createdAt).toLocaleDateString()}</span>
+            <div class="miniActions">
+              <button class="iconButton" onclick="editRanking('${item.id}')">Edit</button>
+              <button class="iconButton danger" onclick="deleteRanking('${item.id}')">Delete</button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderStats() {
+      els.totalCount.textContent = rankings.length;
+
+      if (!rankings.length) {
+        els.avgRating.textContent = "—";
+        els.topCategory.textContent = "—";
+        els.fiveStars.textContent = "0";
+        els.categoryBreakdown.innerHTML = `<div class="empty">No categories yet.</div>`;
+        return;
+      }
+
+      const avg = rankings.reduce((sum, r) => sum + Number(r.rating || 0), 0) / rankings.length;
+      els.avgRating.textContent = avg.toFixed(1);
+
+      const counts = {};
+      rankings.forEach(r => counts[r.category] = (counts[r.category] || 0) + 1);
+
+      const sortedCounts = Object.entries(counts).sort((a,b) => b[1] - a[1]);
+      els.topCategory.textContent = sortedCounts[0][0];
+
+      els.fiveStars.textContent = rankings.filter(r => Number(r.rating) === 5).length;
+
+      els.categoryBreakdown.innerHTML = sortedCounts.map(([category, count]) => `
+        <div class="categoryRow">
+          <span>${escapeHtml(category)}</span>
+          <span>${count}</span>
+        </div>
+      `).join("");
+    }
+
+    function render() {
+      renderCards();
+      renderStats();
+    }
+
+    els.form.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const item = {
+        id: els.editId.value || crypto.randomUUID(),
+        category: els.category.value,
+        title: els.title.value.trim(),
+        rating: Number(els.rating.value).toFixed(1).replace(".0", ""),
+        notes: els.notes.value.trim(),
+        createdAt: els.editId.value
+          ? rankings.find(r => r.id === els.editId.value)?.createdAt || Date.now()
+          : Date.now()
+      };
+
+      if (els.editId.value) {
+        rankings = rankings.map(r => r.id === item.id ? item : r);
+      } else {
+        rankings.unshift(item);
+      }
+
+      save();
+      closeModal();
+      render();
+    });
+
+    window.editRanking = function(id) {
+      const item = rankings.find(r => r.id === id);
+      if (item) openModal(item);
+    };
+
+    window.deleteRanking = function(id) {
+      if (!confirm("Delete this ranking?")) return;
+      rankings = rankings.filter(r => r.id !== id);
+      save();
+      render();
+    };
+
+    $("themeToggleBtn").addEventListener("click", toggleTheme);
+    updateThemeButton();
+
+    $("openModalBtn").addEventListener("click", () => openModal());
+    $("heroAddBtn").addEventListener("click", () => openModal());
+    $("closeModalBtn").addEventListener("click", closeModal);
+    $("cancelBtn").addEventListener("click", closeModal);
+    $("clearBtn").addEventListener("click", () => {
+      if (!rankings.length) return;
+      if (!confirm("Clear all your rankings on this device?")) return;
+      rankings = [];
+      save();
+      render();
+    });
+
+    els.modal.addEventListener("click", (e) => {
+      if (e.target === els.modal) closeModal();
+    });
+
+    ["input", "change"].forEach(evt => {
+      els.searchInput.addEventListener(evt, renderCards);
+      els.categoryFilter.addEventListener(evt, renderCards);
+      els.sortSelect.addEventListener(evt, renderCards);
+    });
+
+    render();
+  </script>
+</body>
+</html>
